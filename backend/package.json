@@ -1,0 +1,20 @@
+{
+  "name": "gbook-worker",
+  "version": "1.0.0",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "keywords": [
+    "cloudflare",
+    "worker",
+    "serverless"
+  ],
+  "author": "",
+  "license": "ISC",
+  "description": "Cloudflare Worker dla aplikacji gbook",
+  "devDependencies": {
+    "wrangler": "^4.42.0"
+  }
+}

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twój Sklep - PayU Integration Template</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛒 Sklep Internetowy</h1>
+            <p class="subtitle">Szablon integracji z PayU dla Cloudflare Pages</p>
+        </header>
+
+        <section class="product">
+            <div class="product-image">
+                <!-- Dodaj tutaj obraz produktu -->
+                <img src="your-product-image.jpg" alt="Produkt" />
+            </div>
+            <div class="product-details">
+                <h2>Nazwa produktu</h2>
+                <p class="description">
+                    Opis produktu. Tutaj umieść szczegółowy opis swojego produktu lub usługi.
+                </p>
+                <div class="price">
+                    <span class="price-label">Cena:</span>
+                    <span class="price-value">99.99 zł</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kalkulator ilości -->
+        <section class="calculator">
+            <h3>📦 Zamówienie</h3>
+            <div class="quantity-selector">
+                <label for="quantity">Ilość:</label>
+                <input type="number" id="quantity" name="quantity" value="1" min="1" max="100">
+            </div>
+            <div class="total-price">
+                <span>Suma:</span>
+                <span id="totalPrice">99.99 zł</span>
+            </div>
+        </section>
+
+        <!-- Formularz zamówienia -->
+        <section class="order-form">
+            <h3>📝 Dane do zamówienia</h3>
+            <form id="orderForm">
+                <div class="form-group">
+                    <label for="name">Imię i nazwisko *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Telefon *</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="address">Adres dostawy *</label>
+                    <textarea id="address" name="address" rows="3" required></textarea>
+                </div>
+
+                <!-- Przyciski płatności -->
+                <div class="payment-buttons">
+                    <button type="button" id="payuButton" class="btn btn-primary">
+                        💳 Zapłać przez PayU
+                    </button>
+                    <button type="button" id="traditionalButton" class="btn btn-secondary">
+                        🏦 Zamów z przelewem tradycyjnym
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Modal dla przelewu tradycyjnego -->
+        <div id="transferModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>✅ Zamówienie przyjęte!</h3>
+                <p>Dziękujemy za zamówienie! Poniżej znajdziesz dane do przelewu.</p>
+                
+                <div class="transfer-details">
+                    <h4>💰 Dane do przelewu:</h4>
+                    <p><strong>Numer konta:</strong> <span id="bankAccount"></span> 
+                        <button class="copy-btn" data-copy="account">📋 Kopiuj</button>
+                    </p>
+                    <p><strong>Odbiorca:</strong> <span id="recipient"></span></p>
+                    <p><strong>Kwota:</strong> <span id="amount"></span> 
+                        <button class="copy-btn" data-copy="amount">📋 Kopiuj</button>
+                    </p>
+                    <p><strong>⚠️ Tytuł przelewu:</strong> <span id="orderNumber"></span> 
+                        <button class="copy-btn" data-copy="orderNumber">📋 Kopiuj</button>
+                    </p>
+                    <div class="warning">
+                        <p>⚠️ <strong>WAŻNE:</strong> W tytule przelewu koniecznie podaj numer zamówienia!</p>
+                    </div>
+                    <p>📦 Wysyłka nastąpi po zaksięgowaniu wpłaty (zazwyczaj 1-2 dni robocze).</p>
+                    <p>📧 Szczegóły również wysłaliśmy na Twój email.</p>
+                </div>
+                
+                <button class="btn btn-primary" onclick="closeModal()">Zamknij</button>
+            </div>
+        </div>
+
+        <!-- Footer z informacjami prawymi -->
+        <footer>
+            <div class="legal-info">
+                <p><strong>Nazwa firmy</strong> | NIP: XXX-XXX-XX-XX | REGON: XXXXXXXXX</p>
+                <p>Adres: Ulica 1/1, 00-000 Miasto</p>
+                <p>Kontakt: <a href="tel:+48XXXXXXXXX">+48 XXX XXX XXX</a> | 
+                   <a href="mailto:contact@example.com">contact@example.com</a></p>
+            </div>
+            <div class="footer-links">
+                <a href="regulamin.html">Regulamin</a> | 
+                <a href="polityka-prywatnosci.html">Polityka Prywatności</a>
+            </div>
+            <p class="copyright">&copy; 2025 Twoja Firma. Wszelkie prawa zastrzeżone.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
